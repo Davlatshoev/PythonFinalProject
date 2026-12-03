@@ -1,0 +1,56 @@
+:root { --bg: #14121f; --card: #221e36; --text: #f1ecff; --gold: #ffc94d; --good: #5fd38d; --bad: #ff6b6b; --accent: #7c5cff; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: system-ui, sans-serif; }
+.screen { max-width: 960px; margin: 0 auto; padding: 20px; position: relative; overflow-x: hidden; }
+.center { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; }
+input { padding: 12px 16px; font-size: 18px; border-radius: 10px; border: 2px solid var(--accent); background: var(--card); color: var(--text); }
+button { padding: 8px 12px; border: 0; border-radius: 8px; background: var(--accent); color: white; cursor: pointer; font-size: 14px; }
+button:hover:not(:disabled) { filter: brightness(1.2); }
+button:disabled { cursor: default; }
+button.big { padding: 14px 28px; font-size: 18px; }
+button.sell { background: #d9822b; }
+.score { font-size: 24px; color: var(--gold); }
+header { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; background: var(--card); padding: 12px 18px; border-radius: 12px; font-size: 18px; }
+.coins { position: relative; color: var(--gold); }
+.coins i { position: absolute; left: 70px; top: 0; font-style: normal; font-weight: bold; }
+.coins .up { color: var(--good); } .coins .down { color: var(--bad); }
+.debt { color: var(--bad); }
+.map { position: relative; height: 110px; margin: 24px 50px 6px; }
+.road { position: absolute; top: 50px; left: 0; right: 0; height: 6px; background: #4a4370; border-radius: 3px; }
+.node { position: absolute; top: 40px; transform: translateX(-50%); background: none; padding: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.dot { width: 22px; height: 22px; border-radius: 50%; background: #6a5fa8; border: 3px solid var(--bg); }
+.node.here .dot { background: var(--gold); }
+.node:not(:disabled) .dot { background: #8f7dff; }
+.label { font-size: 13px; color: var(--text); }
+.node small { color: var(--gold); }
+.rider { position: absolute; top: 0; transform: translateX(-50%); font-size: 38px; pointer-events: none; }
+.scene { position: relative; height: 290px; border-radius: 18px; overflow: hidden; margin: 8px 0; }
+.ground { position: absolute; left: 0; right: 0; bottom: 0; height: 28%; }
+.castle { position: absolute; left: 44%; margin-left: -65px; bottom: 18%; font-size: 130px; line-height: 1; }
+.prop { position: absolute; bottom: 22%; font-size: 52px; line-height: 1; }
+.person { position: absolute; bottom: 10%; font-size: 46px; line-height: 1; }
+.flyer { position: absolute; top: 9%; font-size: 58px; line-height: 1; }
+.town-name { position: absolute; top: 8px; left: 0; right: 0; text-align: center; margin: 0; font-size: 30px; color: white; text-shadow: 0 2px 10px #000b; }
+.travelling { text-align: center; font-size: 22px; color: var(--gold); margin: 30px 0; }
+.message { text-align: center; min-height: 24px; color: var(--gold); }
+.panels { display: grid; grid-template-columns: 1.5fr 1fr; gap: 14px; align-items: start; }
+.side { display: flex; flex-direction: column; gap: 14px; }
+.panel { background: var(--card); border-radius: 14px; padding: 14px; }
+.panel h3 { margin: 0 0 10px; }
+.small { font-size: 14px; color: #c9c0ee; margin: 0 0 10px; }
+.row { display: grid; grid-template-columns: 110px 40px 1fr; align-items: center; gap: 8px; padding: 6px 0; border-top: 1px solid #ffffff14; }
+.item { text-transform: capitalize; }
+.buttons { display: flex; gap: 5px; justify-content: flex-end; flex-wrap: wrap; }
+.buttons.left { justify-content: flex-start; }
+.cargo { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.slot { display: flex; flex-direction: column; align-items: center; background: #2f2a4a; border-radius: 10px; padding: 8px 2px; }
+.slot.empty { opacity: 0.35; }
+.slot .big-icon { font-size: 26px; }
+.slot b { font-size: 18px; color: var(--gold); }
+.slot small { font-size: 10px; }
+.quit { margin-top: 18px; background: #444; }
+.event { position: fixed; top: 20%; left: 50%; margin-left: -190px; width: 380px; padding: 24px; border-radius: 16px; text-align: center; font-size: 19px; z-index: 10; box-shadow: 0 10px 40px #000a; }
+.event.bad { background: #5a1f2b; border: 2px solid var(--bad); }
+.event.good { background: #1f4a33; border: 2px solid var(--good); }
+.event .icon { display: block; font-size: 48px; margin-bottom: 8px; }
+@media (max-width: 720px) { .panels { grid-template-columns: 1fr; } .map { margin: 24px 30px 6px; } .label { font-size: 10px; } .castle { font-size: 90px; margin-left: -45px; } }
